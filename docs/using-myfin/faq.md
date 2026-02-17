@@ -37,23 +37,23 @@ If you see discrepancies between both values, it might be because:
 
 <details>
   <summary>Why isn't the correct rule being applied to my transaction?</summary>
-  
-  Are you sure you set up your rules correctly? Check the [rules page](rules.md) to learn more about how rules work and
-  some common pitfalls when setting them up.
+
+Are you sure you set up your rules correctly? Check the [rules page](rules.md) to learn more about how rules work and
+some common pitfalls when setting them up.
 </details>
 
 <details>
   <summary>Can I have rules with OR logic (match this OR that)?</summary>
 
-  Currently, all conditions within a rule use AND logic. To achieve OR behavior, create multiple separate rules.
+Currently, all conditions within a rule use AND logic. To achieve OR behavior, create multiple separate rules.
 </details>
 
 <details>
   <summary>What happens if no rules match my transaction?</summary>
 
-  The engine will attempt a fuzzy match fallback (entity first, then category). If that also fails, the transaction is
-  added without automatic categorization. You can manually assign a category and entity, or create a new rule for future
-  similar transactions.
+The engine will attempt a fuzzy match fallback (entity first, then category). If that also fails, the transaction is
+added without automatic categorization. You can manually assign a category and entity, or create a new rule for future
+similar transactions.
 </details>
 
 ## Investments
@@ -110,4 +110,34 @@ the rest.
 
 Record a BUY with amount = 0 to establish a holdings baseline without a cost basis. Money Out stays at 0, ROI percentage
 will be undefined (no denominator), and the absolute ROI will simply equal the current value.
+</details>
+
+## Goals
+
+<details>
+<summary>Do I need to create separate accounts for each goal?</summary>
+
+No! That's the point of this feature. Goals work as a virtual allocation layer on top of your existing accounts. One
+account can fund multiple goals.
+</details>
+
+<details>
+<summary>What happens when I reach 100%?</summary>
+
+The goal shows as complete with a checkmark. It remains active unless you archive it. You can continue to over-fund a
+goal if you wish - the percentage simply stays at 100%.
+</details>
+
+<details>
+<summary>Why is my goal showing as underfunded?</summary>
+
+This happens when higher-priority goals consume the available balance before your goal can be fully funded. Either
+increase your account balance, reduce higher-priority allocations, or adjust priorities.
+</details>
+
+<details>
+<summary>How often does progress update?</summary>
+
+Progress is calculated in real-time based on your current account balances. Whenever you view your goals, the system
+recalculates based on the latest data.
 </details>
