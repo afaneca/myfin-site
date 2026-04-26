@@ -39,3 +39,29 @@
     }
 }
 
+/* =====================================================
+   Home page: transparent → opaque navbar on scroll
+   ===================================================== */
+
+/* Smooth transition for the JS-driven background */
+html.home-page .navbar {
+    transition: background 0.15s ease, box-shadow 0.3s ease !important;
+}
+
+/* White links/logo text while navbar is transparent over the hero */
+html.home-page.navbar-at-top .navbar__link,
+html.home-page.navbar-at-top .navbar__brand,
+html.home-page.navbar-at-top .navbar__title {
+    color: rgba(255, 255, 255, 0.88) !important;
+}
+
+html.home-page.navbar-at-top .navbar__link:hover,
+html.home-page.navbar-at-top .navbar__link--active {
+    color: #ffffff !important;
+}
+
+html.home-page.navbar-at-top .navbar__toggle,
+html.home-page.navbar-at-top .colorModeToggle_DEke button {
+    color: rgba(255, 255, 255, 0.88) !important;
+}
+

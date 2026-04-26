@@ -42,13 +42,13 @@ const FeatureList: FeatureItem[] = [
 
 function Feature({title, Svg, description}: FeatureItem) {
     return (
-        <div className={clsx('col col--4')}>
-            <div className="text--center">
-                <Svg className={styles.featureSvg} role="img"/>
-            </div>
-            <div className="text--center padding-horiz--md">
-                <Heading as="h3">{title}</Heading>
-                <p>{description}</p>
+        <div className={clsx('col col--4', styles.featureCol)}>
+            <div className={styles.featureCard}>
+                <div className={styles.featureIconWrap}>
+                    <Svg className={styles.featureSvg} role="img"/>
+                </div>
+                <Heading as="h3" className={styles.featureTitle}>{title}</Heading>
+                <p className={styles.featureDesc}>{description}</p>
             </div>
         </div>
     );
@@ -58,6 +58,9 @@ export default function HomepageFeatures(): ReactNode {
     return (
         <section className={styles.features}>
             <div className="container">
+                <Heading as="h2" className={styles.sectionTitle}>
+                    Everything you need to manage your finances
+                </Heading>
                 <div className="row">
                     {FeatureList.map((props, idx) => (
                         <Feature key={idx} {...props} />

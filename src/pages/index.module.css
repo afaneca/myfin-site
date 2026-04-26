@@ -1,190 +1,297 @@
+/* ===================================================
+   Hero Banner
+   =================================================== */
 .heroBanner {
-  /* make header the flex container */
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 2rem;
-
-  padding: 6rem 2rem 2rem;
-  text-align: center;
+  gap: 4rem;
+  /* Pull hero behind the transparent sticky navbar */
+  margin-top: calc(-1 * var(--ifm-navbar-height));
+  padding: calc(6rem + var(--ifm-navbar-height)) 7rem 7rem;
   position: relative;
-  overflow: visible;
-  background: linear-gradient(135deg, #027de5 0%, #0258a0 100%);
+  overflow: hidden;
+  background: linear-gradient(140deg, #0060f0 0%, #0044cc 40%, #00267a 100%);
+  min-height: 620px;
 }
 
-[data-theme='dark'] .heroBanner {
-  /*background: linear-gradient(135deg, #0258a0 0%, #013a6b 100%);*/
-}
-
+/* Grid texture */
 .heroBanner::before {
-  content: '';
+  content: "";
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background:
-          radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
-          radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.08) 0%, transparent 50%);
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size: 60px 60px;
   pointer-events: none;
+  z-index: 0;
 }
 
-.heroBanner .container {
+/* Glow orb — bottom right */
+.heroBanner::after {
+  content: "";
+  position: absolute;
+  bottom: -180px;
+  right: 0;
+  width: 680px;
+  height: 680px;
+  background: radial-gradient(circle, rgba(100, 180, 255, 0.22) 0%, transparent 65%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ===================================================
+   GitHub Pill
+   =================================================== */
+.heroPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: rgba(255, 255, 255, 0.92) !important;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.35rem 1rem;
+  border-radius: 999px;
+  margin-bottom: 1.75rem;
+  text-decoration: none !important;
+  backdrop-filter: blur(8px);
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.heroPill:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.5);
+  color: white !important;
+}
+
+/* ===================================================
+   Hero – Left column
+   =================================================== */
+.heroLeft {
+  flex: 0 1 500px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   position: relative;
   z-index: 1;
-  flex: 1 1 520px;
-  min-width: 280px;
-}
-
-.heroContent {
-  max-width: 800px;
-  margin: 0 auto 4rem;
-}
-
-.heroTitle {
-  margin-bottom: 2rem;
-  animation: fadeInUp 0.6s ease-out;
+  animation: fadeInUp 0.5s ease-out both;
 }
 
 .heroLogo {
-  width: min(280px, 80%);
+  width: min(260px, 80%);
   height: auto;
-  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.15));
+  margin-bottom: 1.5rem;
+  filter: drop-shadow(0 0 28px rgba(100, 180, 255, 0.45));
 }
 
 .heroSubtitle {
-  font-size: 1.5rem;
-  font-weight: 400;
-  color: rgba(255, 255, 255, 0.95);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.9);
   margin-bottom: 2.5rem;
-  line-height: 1.6;
-  animation: fadeInUp 0.6s ease-out 0.1s both;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  animation: fadeInUp 0.5s ease-out 0.1s both;
 }
 
+/* ===================================================
+   Buttons
+   =================================================== */
 .buttons {
   display: flex;
   gap: 1rem;
-  justify-content: center;
   flex-wrap: wrap;
-  animation: fadeInUp 0.6s ease-out 0.2s both;
+  animation: fadeInUp 0.5s ease-out 0.2s both;
 }
 
-.buttons .button {
-  padding: 0.875rem 2rem;
-  font-size: 1.1rem;
-  font-weight: 600;
-  border-radius: 8px;
-  transition: all 0.3s ease;
+/* "Get Started" — solid white, blue text */
+.btnPrimary {
+  background: #ffffff !important;
+  color: #0044cc !important;
+  border: none !important;
+  font-weight: 700 !important;
+  border-radius: 8px !important;
+  letter-spacing: 0.01em !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2) !important;
+  transition: transform 0.22s ease, box-shadow 0.22s ease !important;
+}
+
+.btnPrimary:hover {
+  transform: translateY(-3px) !important;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.3) !important;
+  color: #003399 !important;
+}
+
+/* "Try Demo" — frosted glass */
+.btnOutline {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: rgba(255, 255, 255, 0.9) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.45) !important;
+  font-weight: 600 !important;
+  border-radius: 8px !important;
+  backdrop-filter: blur(8px);
+  transition: background 0.22s ease, border-color 0.22s ease, transform 0.22s ease !important;
+}
+
+.btnOutline:hover {
+  background: rgba(255, 255, 255, 0.2) !important;
+  border-color: rgba(255, 255, 255, 0.75) !important;
+  color: #ffffff !important;
+  transform: translateY(-3px) !important;
+}
+
+/* ===================================================
+   Hero – Right column (screenshot)
+   =================================================== */
+.heroRight {
+  flex: 1 1 480px;
+  max-width: 680px;
   position: relative;
-  overflow: hidden;
+  z-index: 1;
+  animation: fadeInUp 0.65s ease-out 0.25s both;
 }
 
-.buttons .button--primary {
-  background: white;
-  color: #027de5;
-  border: none;
-}
-
-.buttons .button--primary:hover {
-  background: #f8f9fa;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
-  opacity: 0.8;
-}
-
-.buttons .button--outline {
-  background: rgba(255, 255, 255, 0.15);
-  color: white;
-  border: 2px solid white;
-  backdrop-filter: blur(10px);
-}
-
-.buttons .button--outline:hover {
-  background: rgba(255, 255, 255, 0.25);
-  border-color: white;
-  color: white;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
-}
-
-.buttonIcon {
-  display: inline-block;
-  margin-left: 0.5rem;
-  transition: transform 0.3s ease;
-}
-
-.buttons .button--primary:hover .buttonIcon {
-  transform: translateX(4px);
-}
-
-.heroImageWrapper {
-  max-width: 1000px;
-  margin: 0 auto;
-  animation: fadeInUp 0.8s ease-out 0.3s both;
-  perspective: 1000px;
-  /*flex: 0 0 480px;*/
-  display: block;
+/* Glow behind the screenshot */
+.heroRight::before {
+  content: "";
+  position: absolute;
+  inset: -8% -4%;
+  background: radial-gradient(ellipse at 50% 60%, rgba(80, 160, 255, 0.3) 0%, transparent 70%);
+  z-index: 0;
+  pointer-events: none;
 }
 
 .heroImage {
   width: 100%;
   height: auto;
   display: block;
-  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 30px 70px rgba(0, 0, 0, 0.45));
 }
 
+/* ===================================================
+   Open Source CTA
+   =================================================== */
+.openSourceSection {
+  padding: 5rem 1rem;
+  background: #001129;
+  text-align: center;
+}
+
+.openSourceContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.openSourceHeadline {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.openSourceText {
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.5);
+  max-width: 400px;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.btnGithub {
+  margin-top: 0.5rem;
+  background: transparent !important;
+  color: #ffffff !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.35) !important;
+  font-weight: 700 !important;
+  border-radius: 8px !important;
+  letter-spacing: 0.01em !important;
+  transition: background 0.22s ease, border-color 0.22s ease, transform 0.22s ease !important;
+}
+
+.btnGithub:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(255, 255, 255, 0.7) !important;
+  color: #ffffff !important;
+  transform: translateY(-2px) !important;
+}
+
+/* ===================================================
+   Animations
+   =================================================== */
 @keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ===================================================
+   Responsive
+   =================================================== */
+@media screen and (max-width: 1100px) {
+  .heroBanner {
+    padding: calc(5rem + var(--ifm-navbar-height)) 4rem 6rem;
   }
 }
 
-/* ===== Responsive adjustments ===== */
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 960px) {
   .heroBanner {
     flex-direction: column;
-    padding: 3rem 1rem 2rem;
+    padding: calc(4rem + var(--ifm-navbar-height)) 2.5rem 5rem;
     text-align: center;
+    gap: 3rem;
+    min-height: unset;
   }
 
-  .heroBanner .container {
-    order: 1;
+  .heroLeft {
+    align-items: center;
+    flex: none;
     width: 100%;
   }
 
-  .heroContent {
-    order: 1;
-    margin-bottom: 1.5rem; /* reduced from 4rem */
+  .heroRight {
+    flex: none;
+    width: 100%;
+    max-width: 620px;
   }
 
-  .heroImageWrapper {
-    order: 2;
-    width: 100%;
-    max-width: 900px;
-    margin-top: 1rem;
-    flex: 0 0 0px;
+  .buttons {
+    justify-content: center;
   }
 
   .heroSubtitle {
-    font-size: 1.2rem;
-    margin-bottom: 1.5rem;
+    font-size: 1.3rem;
+  }
+
+  .heroLogo {
+    width: min(220px, 72%);
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .heroBanner {
+    padding: calc(3rem + var(--ifm-navbar-height)) 1.5rem 4rem;
+  }
+
+  .heroBanner::after {
+    display: none;
   }
 
   .buttons {
     flex-direction: column;
     align-items: stretch;
-  }
-
-  .buttons .button {
     width: 100%;
   }
 
-  .heroLogo {
-    width: min(200px, 70%);
+  .heroSubtitle {
+    font-size: 1.15rem;
   }
 }
