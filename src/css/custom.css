@@ -65,3 +65,24 @@ html.home-page .navbar [class*='colorModeToggle'] button {
     color: rgba(255, 255, 255, 0.88) !important;
 }
 
+html.home-page .navbar [class*='colorModeToggle'] svg,
+html.home-page .navbar [class*='colorModeToggle'] button svg {
+    color: #ffffff !important;
+    fill: #ffffff !important;
+}
+
+html.home-page .navbar [class*='toggleButton'],
+html.home-page .navbar [class*='toggleIcon'],
+html.home-page .navbar [class*='lightToggleIcon'],
+html.home-page .navbar [class*='darkToggleIcon'],
+html.home-page .navbar [class*='systemToggleIcon'] {
+    color: #ffffff !important;
+}
+
+html.home-page .navbar [class*='toggleIcon'] path,
+html.home-page .navbar [class*='lightToggleIcon'] path,
+html.home-page .navbar [class*='darkToggleIcon'] path,
+html.home-page .navbar [class*='systemToggleIcon'] path {
+    fill: #ffffff !important;
+}
+

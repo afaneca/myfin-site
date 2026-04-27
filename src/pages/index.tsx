@@ -82,6 +82,25 @@ export default function Home(): ReactNode {
                 navbar.style.boxShadow = progress > 0.5 ? '0 1px 10px rgba(0,0,0,0.15)' : 'none';
                 navbar.style.setProperty('--ifm-navbar-link-color', 'rgba(255, 255, 255, 0.88)');
                 navbar.style.setProperty('--ifm-navbar-link-hover-color', '#ffffff');
+
+                const colorModeButton = navbar.querySelector<HTMLElement>("[class*='colorModeToggle'] button");
+                const colorModeIcons = navbar.querySelectorAll<HTMLElement>(
+                    "[class*='colorModeToggle'] svg, [class*='toggleIcon'], [class*='lightToggleIcon'], [class*='darkToggleIcon'], [class*='systemToggleIcon']"
+                );
+                const colorModePaths = navbar.querySelectorAll<SVGPathElement>(
+                    "[class*='colorModeToggle'] svg path, [class*='toggleIcon'] path, [class*='lightToggleIcon'] path, [class*='darkToggleIcon'] path, [class*='systemToggleIcon'] path"
+                );
+
+                if (colorModeButton) {
+                    colorModeButton.style.color = '#ffffff';
+                }
+                colorModeIcons.forEach((icon) => {
+                    icon.style.color = '#ffffff';
+                    icon.style.fill = '#ffffff';
+                });
+                colorModePaths.forEach((path) => {
+                    path.style.fill = '#ffffff';
+                });
             }
             html.classList.toggle('navbar-at-top', isAtTop);
         };
@@ -109,6 +128,25 @@ export default function Home(): ReactNode {
             if (navbar) {
                 navbar.style.background = '';
                 navbar.style.boxShadow = '';
+
+                const colorModeButton = navbar.querySelector<HTMLElement>("[class*='colorModeToggle'] button");
+                const colorModeIcons = navbar.querySelectorAll<HTMLElement>(
+                    "[class*='colorModeToggle'] svg, [class*='toggleIcon'], [class*='lightToggleIcon'], [class*='darkToggleIcon'], [class*='systemToggleIcon']"
+                );
+                const colorModePaths = navbar.querySelectorAll<SVGPathElement>(
+                    "[class*='colorModeToggle'] svg path, [class*='toggleIcon'] path, [class*='lightToggleIcon'] path, [class*='darkToggleIcon'] path, [class*='systemToggleIcon'] path"
+                );
+
+                if (colorModeButton) {
+                    colorModeButton.style.color = '';
+                }
+                colorModeIcons.forEach((icon) => {
+                    icon.style.color = '';
+                    icon.style.fill = '';
+                });
+                colorModePaths.forEach((path) => {
+                    path.style.fill = '';
+                });
             }
         };
     }, []);
