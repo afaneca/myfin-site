@@ -4,6 +4,7 @@ import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
 import HomepageFeatures from '@site/src/components/HomepageFeatures';
+import Head from '@docusaurus/Head';
 import React, {useEffect} from "react";
 import styles from './index.module.css';
 
@@ -70,25 +71,41 @@ export default function Home(): ReactNode {
 
     useEffect(() => {
         const html = document.documentElement;
-        const navbar = document.querySelector<HTMLElement>('.navbar');
-        const isDark = () => html.getAttribute('data-theme') === 'dark';
 
         const update = () => {
+            const isAtTop = window.scrollY < 60;
             const progress = 0.15 + 0.85 * Math.min(window.scrollY / 120, 1);
+            const navbar = document.querySelector<HTMLElement>('.navbar');
             if (navbar) {
-                const [r, g, b] = isDark() ? [37, 54, 73] : [255, 255, 255];
+                const [r, g, b] = [16, 37, 78];
                 navbar.style.background = `rgba(${r}, ${g}, ${b}, ${progress})`;
                 navbar.style.boxShadow = progress > 0.5 ? '0 1px 10px rgba(0,0,0,0.15)' : 'none';
+                navbar.style.setProperty('--ifm-navbar-link-color', 'rgba(255, 255, 255, 0.88)');
+                navbar.style.setProperty('--ifm-navbar-link-hover-color', '#ffffff');
             }
-            html.classList.toggle('navbar-at-top', window.scrollY < 60);
+            html.classList.toggle('navbar-at-top', isAtTop);
         };
 
+        const themeObserver = new MutationObserver(() => {
+            update();
+        });
+        const navbarObserver = new MutationObserver(() => {
+            update();
+        });
+
         html.classList.add('home-page', 'navbar-at-top');
+        themeObserver.observe(html, {attributes: true, attributeFilter: ['data-theme']});
+        navbarObserver.observe(document.body, {childList: true, subtree: true});
         update();
         window.addEventListener('scroll', update, {passive: true});
+        window.addEventListener('resize', update);
         return () => {
             window.removeEventListener('scroll', update);
+            window.removeEventListener('resize', update);
+            themeObserver.disconnect();
+            navbarObserver.disconnect();
             html.classList.remove('home-page', 'navbar-at-top');
+            const navbar = document.querySelector<HTMLElement>('.navbar');
             if (navbar) {
                 navbar.style.background = '';
                 navbar.style.boxShadow = '';
@@ -100,6 +117,11 @@ export default function Home(): ReactNode {
         <Layout
             title={`${siteConfig.title}`}
             description="The open-source personal finance manager">
+            <Head>
+                {/* Synchronous inline script — runs before first paint to prevent
+                    a flash of black navbar text in light mode over the blue hero. */}
+                <script>{`document.documentElement.classList.add('home-page','navbar-at-top');`}</script>
+            </Head>
             <HomepageHeader/>
             <main>
                 <HomepageFeatures/>
