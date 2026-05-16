@@ -30,7 +30,7 @@ function HomepageHeader() {
                     </Link>
                     <Link
                         className={clsx('button button--lg', styles.btnOutline)}
-                        to="/docs/intro#demo-account---try-it-for-yourself">
+                        to="https://myfinbudget.com/goto/demo">
                         Try the Demo
                     </Link>
                 </div>
