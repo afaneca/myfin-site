@@ -23,4 +23,4 @@ As a generic rule of thumb, I recommend you toggle this attribute on for all you
 
 Here's my reasoning: everytime you make a car payment, for instance, you're actually making a transfer from your checking account to your car loan account (minus premiums). However, even though it's not technically an expense, you may still want to treat it as such, since it's still money that's going to be debited from your account and that you need to account for (like any other fixed expense).
 
-By marking the car loan account as _"exclude from budget"_, you're telling MyFin to treat all transfers to that account as if they were expenses (for budgeting purposes only).
+By marking the car loan account as _"exclude from budget"_, you're telling MyFin to treat all transfers to that account as if they were expenses (for budgeting purposes only). The same applies to the [Year planner](year-planner/index.md), which uses the same spending numbers as your monthly budgets.

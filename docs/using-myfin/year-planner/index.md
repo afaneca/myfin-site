@@ -12,7 +12,7 @@ See [Turning it on](#turning-it-on) below.
 :::
 
 Monthly budgets work well for spending that looks the same every month, like rent or a phone bill. They work badly for
-spending that comes in waves. Groceries are higher in a month with guests, the car needs new tyres once a year, clothes
+spending that comes in waves. Groceries are higher in a month with guests, the car needs new tyres every few years, clothes
 are bought twice a year in the sales. With monthly budgets alone, those categories look "over budget" in one month and
 "under budget" in the next, and it is hard to tell whether the year as a whole is going well.
 

@@ -8,6 +8,11 @@ The Goals module helps you define and track financial objectives by allocating p
 
 Unlike traditional savings trackers that require separate accounts, Goals works with your existing accounts. You tell the system which accounts fund each goal and how much of each account's balance should count towards it. The system then calculates your progress automatically.
 
+:::tip
+Goals track money you set aside. To plan spending that changes from month to month (holidays, car repairs, clothes), see
+the [Year planner](year-planner/index.md).
+:::
+
 ## Core Concepts
 
 ### How Goals Work

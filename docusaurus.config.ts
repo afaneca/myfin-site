@@ -117,6 +117,10 @@ const config: Config = {
                             label: 'Using MyFin',
                             to: '/docs/category/using-myfin',
                         },
+                        {
+                            label: 'Year planner',
+                            to: '/docs/using-myfin/year-planner',
+                        },
                     ],
                 },
                 {
