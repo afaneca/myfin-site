@@ -46,6 +46,8 @@ Here are the main features of MyFin:
   MyFin to automatically categorize some of your imported transactions, based on your specifications
 - **Budgets** - Taking a Boonzi-style approach to budgeting, our budget tool allows you to budget for your future, month
   by month
+- **Year planner** (experimental) - Give categories with irregular spending a yearly margin on top of their monthly
+  budgets, and decide what happens to what is left each month. See the [Year planner](using-myfin/year-planner/index.md)
 - **Stats** - this one's for the data nerds. Here you have an overview of your patrimony's evolution across each month
   and get a forecast of your financial future for the years to come
 - **Account Management** - Change your password, etc...

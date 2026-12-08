@@ -141,3 +141,63 @@ increase your account balance, reduce higher-priority allocations, or adjust pri
 Progress is calculated in real-time based on your current account balances. Whenever you view your goals, the system
 recalculates based on the latest data.
 </details>
+
+## Year planner
+
+<details>
+<summary>Does the Year planner change my monthly budgets?</summary>
+
+No. Monthly budgets are built and shown exactly as before. The Year planner adds a yearly view on top of them. Turning it
+off hides that view and keeps your margins, so nothing is lost. See the [Year planner](year-planner/index.md).
+</details>
+
+<details>
+<summary>Why didn't this month's surplus show up in the category's balance?</summary>
+
+Only closed months count. The month in progress is shown separately as "Left to spend this month" and joins the balance
+once it ends. Months without a budget never count. See [Only closed months count](year-planner/how-it-works.md#only-closed-months-count).
+</details>
+
+<details>
+<summary>Why did a category send less than its percentage?</summary>
+
+Because its balance was negative. A surplus first pays back what the category overspent beyond its margin, and only what
+is left is split. See [Paying back comes first](year-planner/how-it-works.md#paying-back-comes-first).
+</details>
+
+<details>
+<summary>I changed a margin (or a destination) and earlier months changed too. Is that a bug?</summary>
+
+No. MyFin recalculates the whole year from January with the plan as it is now, so a change applies to every closed month of
+the year. If you only want to move money from now on, use a move by hand. See
+[Changing the plan mid-year](year-planner/how-it-works.md#changing-the-plan-mid-year).
+</details>
+
+<details>
+<summary>Why did a category I never added appear in the plan with a margin of 0?</summary>
+
+Another category sends part of its surplus to it, or you moved money to it by hand, or you chose "Stays in the category"
+for it. Money that is kept or received needs a balance to land in, so the category joins the plan with no margin of its
+own.
+</details>
+
+<details>
+<summary>Can I send surplus to a savings or investment category?</summary>
+
+No. Only categories that count for budgets can take part. Categories excluded from budgets stay out of the Year planner on
+purpose. To see what could be saved or invested, look at "Left the budget" on the Year to date page.
+</details>
+
+<details>
+<summary>Does a category's balance carry over to next year?</summary>
+
+No. Each year starts again from the margin. The plan itself (margins and surplus choices) is copied from the previous year
+until you save a new one.
+</details>
+
+<details>
+<summary>Why does the Plan the year window show a smaller "available" amount than the Year to date page?</summary>
+
+The window shows what the category has on top of the budgets of the months still to come. The Year to date page adds
+those budgets, so it shows everything the category can still spend this year.
+</details>
