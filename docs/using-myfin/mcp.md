@@ -239,10 +239,11 @@ them to MyFin. The app reads the rows itself, then:
 it along and MyFin compares it with what the account's balance would be after the import. If they differ, the app tells
 you by how much, and you can look for what's missing: transactions cut off the screenshot, pending ones, rows flagged as
 duplicates that are actually new, or transactions on other dates. The app won't add anything on its own to make them
-match. If the balance is for a past day, such as on a statement, mention the date: MyFin then adds up the account's
-transactions to the end of that day in your timezone and leaves out anything dated later. Tell the app your timezone if
-it doesn't know it; otherwise the server's is used. Without a date, the comparison is with the balance up to now, so
-future-dated transactions don't count, just like in the account's balance in MyFin.
+match. Use the balance your banking app shows today, not one from an older statement: MyFin compares it with the
+balance up to now, so future-dated transactions don't count, just like in the account's balance in MyFin. The preview's
+balances come from running the import and undoing it, so they're exactly what the import will give.
+
+Imported rows are saved on their date the same way as a transaction you add in the web app.
 
 Read-only apps can preview an import but not run it. Each import is one line in the API log, with the account and how
 many rows were added and skipped.
