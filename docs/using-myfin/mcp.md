@@ -26,8 +26,7 @@ time.
 
 ## Requirements
 
-- **MyFin version**: the release of the MyFin API and web app that comes after API 5.6.1 and web 10.10.0. Both need
-  to be updated.
+- **MyFin version**: MyFin API 5.7.0 and web app 10.11.0, or newer. Both need to be updated.
 - **For apps that run in the cloud** (claude.ai, ChatGPT, the Claude and ChatGPT phone apps): these connect to your
   MyFin API from the internet, so the API must be **publicly reachable over HTTPS**.
 - **For apps that run on your own computer** (Claude Code, Claude Desktop with a local setup, your own scripts): they
