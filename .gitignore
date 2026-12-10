@@ -22,3 +22,7 @@ yarn-error.log*
 .idea/copilot.data.migration.ask.xml
 .idea/copilot.data.migration.ask2agent.xml
 .idea/copilot.data.migration.edit.xml
+
+# Claude Code local files
+.claude/settings.local.json
+CLAUDE.local.md
