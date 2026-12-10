@@ -247,7 +247,7 @@ Imported rows are saved on their date the same way as a transaction you add in t
 
 Both import tools need Full access, since the preview runs the import and then undoes it. When you tell the app a
 flagged row is a different transaction, that only covers the transaction it was flagged against, so if an import is
-retried after a failure or timeout, rows the first attempt already saved are skipped. Each import is one line in the API log, with the account and how many rows were added and skipped.
+retried after a failure or timeout, rows the first attempt already saved are skipped. Duplicate matching is best effort, though: in rare cases a retry can still add a row again, and the assistant gets the id of every transaction it created, so it can delete one. Each import is one line in the API log, with the account and how many rows were added and skipped.
 
 ### What apps can never do
 
