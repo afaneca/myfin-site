@@ -198,7 +198,6 @@ These are everything an app can do in MyFin. Amounts are in your currency, as de
 | `get_investments`                 | Investment assets with their value, invested amount and returns                                               |
 | `list_goals`                      | [Goals](goals.md) with target, amount funded, priority and due date                                           |
 | `suggest_category`                | What your [rules](rules.md) would assign to a transaction that doesn't exist yet. Changes nothing              |
-| `preview_transaction_import`      | What importing several transactions into one account would add, with rule suggestions, likely duplicates and the balance after. Changes nothing |
 
 ### Changing your data (Full access only)
 
@@ -215,6 +214,7 @@ These are everything an app can do in MyFin. Amounts are in your currency, as de
 | `set_year_plan_route`    | Year planner: adds, changes or removes one surplus route                                                    |
 | `move_year_plan_money`   | Year planner: moves money from a category's yearly balance to another category, or out of the plan          |
 | `update_asset_value`     | Records an investment asset's value for a month                                                             |
+| `preview_transaction_import` | Shows what importing several transactions into one account would add, with rule suggestions, likely duplicates and the balance after. It runs the import and undoes it, so nothing changes |
 | `import_transactions`    | Adds up to 100 transactions to one account at once. Either all of them are added or none                    |
 
 Each change touches one record (except imports, below), and goes through the same checks as the web app: an app can only see and change your
@@ -245,8 +245,9 @@ balances come from running the import and undoing it, so they're exactly what th
 
 Imported rows are saved on their date the same way as a transaction you add in the web app.
 
-Read-only apps can preview an import but not run it. Each import is one line in the API log, with the account and how
-many rows were added and skipped.
+Both import tools need Full access, since the preview runs the import and then undoes it. If an import fails or times
+out, the app previews again before retrying, so rows the first attempt already saved show up as duplicates. Each import
+is one line in the API log, with the account and how many rows were added and skipped.
 
 ### What apps can never do
 
