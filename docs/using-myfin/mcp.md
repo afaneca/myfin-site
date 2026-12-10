@@ -40,7 +40,8 @@ machine.
 This part is for whoever runs the MyFin server. If you use an instance someone else runs, skip to
 [Turning it on](#turning-it-on).
 
-The MCP server is part of the MyFin API and needs two settings:
+The MCP server is part of the MyFin API, so these are environment variables of the **API**, not of the web app. Two
+of them are required:
 
 | Setting          | Default | What it is                                                                                                                              |
 |------------------|---------|-----------------------------------------------------------------------------------------------------------------------------------------|
@@ -52,7 +53,18 @@ If `MCP_PUBLIC_URL` or `MYFIN_WEB_URL` is missing, MCP stays off, the API logs a
 note in their profile saying MCP isn't set up yet. A URL that is set but invalid stops the API from starting, so you
 notice the mistake.
 
-With Docker Compose, add them to the API service and restart it:
+**Manual installation:** add them to the API's `.env` file (the same one described in
+[Setting up the API](../getting-started/manual-installation/api-setup.md#initial-setup)), then restart the API:
+
+```sh
+# MCP (AI apps)
+MCP_PUBLIC_URL=https://api.example.com
+MYFIN_WEB_URL=https://myfin.example.com
+# MCP_ENABLED=false # optional; turns MCP off for everyone
+```
+
+**[Docker](../getting-started/docker.md):** add them to the `environment:` section of the `myfin-api` service in your
+`docker-compose.yml`, then restart that service (`docker compose up -d myfin-api`):
 
 ```yaml
 services:
