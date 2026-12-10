@@ -198,7 +198,7 @@ These are everything an app can do in MyFin. Amounts are in your currency, as de
 | `get_investments`                 | Investment assets with their value, invested amount and returns                                               |
 | `list_goals`                      | [Goals](goals.md) with target, amount funded, priority and due date                                           |
 | `suggest_category`                | What your [rules](rules.md) would assign to a transaction that doesn't exist yet. Changes nothing              |
-| `preview_transaction_import`      | What importing several transactions into one account would add, with rule suggestions and likely duplicates. Changes nothing |
+| `preview_transaction_import`      | What importing several transactions into one account would add, with rule suggestions, likely duplicates and the balance after. Changes nothing |
 
 ### Changing your data (Full access only)
 
@@ -228,11 +228,19 @@ You can paste a list of transactions, or a screenshot of your banking app, into 
 them to MyFin. The app reads the rows itself, then:
 
 1. Calls `preview_transaction_import`, which runs your [rules](rules.md) like the import in the web app and flags rows
-   that look like a transaction already in the account (same amount and direction, within a day).
+   that look like a transaction already in MyFin (same amount and account, within a day and a half) or that repeat an
+   earlier row, as when two screenshots overlap. It also shows each account's balance now and after the import.
 2. Shows you the result as a table and asks you to confirm. Check the dates, amounts and account here, especially for
    rows read from a screenshot.
 3. Calls `import_transactions`. Likely duplicates are skipped unless you ask to include them. The app gets back the id
    of every transaction it added, so it can undo a mistake with `delete_transaction`.
+
+**Checking the balance.** If your screenshot shows the account's balance, or you tell the app what it is, the app passes
+it along and MyFin compares it with what the account's balance would be after the import. If they differ, the app tells
+you by how much, and you can look for what's missing: transactions cut off the screenshot, pending ones, rows flagged as
+duplicates that are actually new, or transactions on other dates. The app won't add anything on its own to make them
+match. If the balance is for a past day, such as on a statement, mention the date: MyFin then compares its balance at
+the end of that day and leaves out anything recorded later.
 
 Read-only apps can preview an import but not run it. Each import is one line in the API log, with the account and how
 many rows were added and skipped.
