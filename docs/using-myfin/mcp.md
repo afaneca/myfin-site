@@ -193,6 +193,7 @@ These are everything an app can do in MyFin. Amounts are in your currency, as de
 | `get_investments`                 | Investment assets with their value, invested amount and returns                                               |
 | `list_goals`                      | [Goals](goals.md) with target, amount funded, priority and due date                                           |
 | `suggest_category`                | What your [rules](rules.md) would assign to a transaction that doesn't exist yet. Changes nothing              |
+| `preview_transaction_import`      | What importing several transactions into one account would add, with rule suggestions and likely duplicates. Changes nothing |
 
 ### Changing your data (Full access only)
 
@@ -209,17 +210,33 @@ These are everything an app can do in MyFin. Amounts are in your currency, as de
 | `set_year_plan_route`    | Year planner: adds, changes or removes one surplus route                                                    |
 | `move_year_plan_money`   | Year planner: moves money from a category's yearly balance to another category, or out of the plan          |
 | `update_asset_value`     | Records an investment asset's value for a month                                                             |
+| `import_transactions`    | Adds up to 100 transactions to one account at once. Either all of them are added or none                    |
 
-Each change touches one record, and goes through the same checks as the web app: an app can only see and change your
+Each change touches one record (except imports, below), and goes through the same checks as the web app: an app can only see and change your
 own data, closed budgets stay closed, and the Year planner tools only work when the Year planner is turned on (and keep
 every other margin, route and move as you left them). Apps are also told to confirm anything ambiguous with you before
 changing it.
+
+### Importing several transactions
+
+You can paste a list of transactions, or a screenshot of your banking app, into an app like Claude and ask it to add
+them to MyFin. The app reads the rows itself, then:
+
+1. Calls `preview_transaction_import`, which runs your [rules](rules.md) like the import in the web app and flags rows
+   that look like a transaction already in the account (same amount and direction, within a day).
+2. Shows you the result as a table and asks you to confirm. Check the dates, amounts and account here, especially for
+   rows read from a screenshot.
+3. Calls `import_transactions`. Likely duplicates are skipped unless you ask to include them. The app gets back the id
+   of every transaction it added, so it can undo a mistake with `delete_transaction`.
+
+Read-only apps can preview an import but not run it. Each import is one line in the API log, with the account and how
+many rows were added and skipped.
 
 ### What apps can never do
 
 - Delete accounts, categories, entities, tags, budgets or investment assets.
 - Edit or delete categories, entities and tags (only create them).
-- Import transactions, or back up or restore your data.
+- Import files, or back up or restore your data.
 - Change your password, user settings or anything about the server.
 - Act on another user's data.
 
