@@ -48,6 +48,7 @@ of them are required:
 | `MCP_PUBLIC_URL` | none    | The public address of your **API**, as apps will see it, e.g. `https://api.example.com`. Apps connect to `<MCP_PUBLIC_URL>/mcp`.        |
 | `MYFIN_WEB_URL`  | none    | The public address of your **web app**, e.g. `https://myfin.example.com`. Apps send you there to approve them.                          |
 | `MCP_ENABLED`    | `true`  | Set to `false` to turn MCP off for every user and hide it in the web app.                                                               |
+| `MCP_ALLOWED_ORIGINS` | none | Only needed for apps that run in a browser tab, such as the MCP Inspector. A comma-separated list of extra origins allowed to call `/mcp`, e.g. `http://localhost:6274`. |
 
 If `MCP_PUBLIC_URL` or `MYFIN_WEB_URL` is missing, MCP stays off, the API logs a warning when it starts, and users see a
 note in their profile saying MCP isn't set up yet. A URL that is set but invalid stops the API from starting, so you
@@ -93,8 +94,12 @@ installation, run `npm run db:deploy` as in any other upgrade.
 - If the API is served under a path (for example `https://example.com/myfin-api`), apps also look for
   `/.well-known/oauth-authorization-server/myfin-api` and `/.well-known/oauth-protected-resource/myfin-api/mcp` at the
   **root** of the domain, so forward those to the API too.
-- Recommended: have the host that serves the **web app** send `Content-Security-Policy: frame-ancestors 'none'` (or
-  `X-Frame-Options: DENY`), so the page where you approve apps can't be embedded in another site.
+- The web app's Docker image sends `Content-Security-Policy: frame-ancestors 'none'` and `X-Frame-Options: DENY`, so
+  the page where you approve apps can't be embedded in another site. If a proxy in front of the **web app** rewrites
+  headers, make sure it keeps these two. If you serve the web app some other way (your own nginx, a static host),
+  add them there.
+- Browser requests to `/mcp` from other sites are refused with `403`. Desktop, mobile and command-line apps don't
+  send an `Origin` header and aren't affected. To use a browser-based tool, add its origin to `MCP_ALLOWED_ORIGINS`.
 
 To check the setup, open `https://<your API>/.well-known/oauth-protected-resource/mcp` in a browser. It should show a
 short JSON document that mentions your `MCP_PUBLIC_URL`.
@@ -280,6 +285,22 @@ and restart the API. The API log shows which one is missing when it starts.
 - Check that the address uses HTTPS with a valid certificate.
 - Check that your reverse proxy passes `/mcp`, `/oauth/*` and `/.well-known/*` to the API.
 - Check that the server address you pasted ends in `/mcp`.
+
+</details>
+
+<details>
+<summary>I see "MyFin could not connect this app" instead of the approval page</summary>
+
+The app sent a request MyFin can't accept (for example without PKCE, or for another server's address). The page says
+why. When the app is known to MyFin, there is a link back to it, so you can return and try again. MyFin never sends
+you back to an app automatically after an error like this.
+
+</details>
+
+<details>
+<summary>The approval page says apps can only be approved with MyFin open in its own tab</summary>
+
+The page was opened inside a frame of another site. Open the web app directly in a tab and connect the app again.
 
 </details>
 
