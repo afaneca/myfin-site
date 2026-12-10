@@ -245,9 +245,9 @@ balances come from running the import and undoing it, so they're exactly what th
 
 Imported rows are saved on their date the same way as a transaction you add in the web app.
 
-Both import tools need Full access, since the preview runs the import and then undoes it. If an import fails or times
-out, the app previews again before retrying, so rows the first attempt already saved show up as duplicates. Each import
-is one line in the API log, with the account and how many rows were added and skipped.
+Both import tools need Full access, since the preview runs the import and then undoes it. When you tell the app a
+flagged row is a different transaction, that only covers the transaction it was flagged against, so if an import is
+retried after a failure or timeout, rows the first attempt already saved are skipped. Each import is one line in the API log, with the account and how many rows were added and skipped.
 
 ### What apps can never do
 
