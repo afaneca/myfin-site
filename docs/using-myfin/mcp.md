@@ -189,7 +189,7 @@ These are everything an app can do in MyFin. Amounts are in your currency, as de
 | `search_transactions`             | Transactions matching a text, newest first, optionally in one month                                           |
 | `get_category_month_transactions` | Every transaction of one category in one month                                                                |
 | `list_budgets`                    | Monthly budgets with planned income, expenses, balance and savings rate                                       |
-| `get_budget`                      | One month's budget by category: planned and actual amounts and 12-month averages                              |
+| `get_budget`                      | One month's budget by category: planned and actual amounts, breakdown items and 12-month averages             |
 | `get_year_planner`                | The [Year planner](year-planner/index.md) for a year: planned vs actual, margins, surplus routes and moves     |
 | `get_month_breakdown`             | Where the money went (and came from) in one month, per category                                              |
 | `get_category_trend`              | Monthly totals over time for one category, entity or tag                                                      |
@@ -209,7 +209,7 @@ These are everything an app can do in MyFin. Amounts are in your currency, as de
 | `create_category`        | Adds one category                                                                                           |
 | `create_entity`          | Adds one entity (payee or payer)                                                                            |
 | `create_tag`             | Adds one tag                                                                                                |
-| `set_budget_values`      | Sets the planned expenses or income of categories in one open monthly budget                                |
+| `set_budget_values`      | Sets the planned expenses or income of categories in one open budget, as one amount or a breakdown          |
 | `set_year_plan_category` | Year planner: sets one category's yearly margin and whether it keeps unspent money                          |
 | `set_year_plan_route`    | Year planner: adds, changes or removes one surplus route                                                    |
 | `move_year_plan_money`   | Year planner: moves money from a category's yearly balance to another category, or out of the plan          |
