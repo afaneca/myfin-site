@@ -6,7 +6,7 @@ sidebar_position: 6
 
 The Investments module lets you track the full lifecycle of any asset - savings accounts, stocks, crypto, or anything else - by recording every transaction against it and calculating your real return over time.
 
-Every asset is built from a sequence of transactions. There are four transaction types, each serving a distinct purpose: **BUY**, **SELL**, **INCOME**, and **COST**. Most transactions support an optional **Fees & Taxes** field to capture associated costs. The ROI for each asset is then derived entirely from the sum of its transactions and the current value you set manually.
+Every asset is built from a sequence of transactions. There are four transaction types, each serving a distinct purpose: **BUY**, **SELL**, **INCOME**, and **COST**. Most transactions support an optional **Fees & Taxes** field to capture associated costs. MyFin combines your transactions with the monthly valuations you enter to calculate performance.
 
 ## Transaction Types
 
@@ -78,7 +78,9 @@ For example: if units deducted = 0.002 and BTC is at €60,000, you can fill the
 
 ### COST
 
-Records a standalone cost or loss against an asset, outside of a buy or sell.
+Records a standalone cost or loss against an asset, outside of a buy or sell. Enter one positive amount or unit quantity and leave the other field at zero. This also applies when editing a COST or INCOME.
+
+If MyFin flags an older entry with both fields filled, it counts the units and ignores the amount. Review the transaction. If you also paid a separate cash expense, record that expense as its own COST.
 
 **Fill Amount** → an external cost you paid in fiat currency on behalf of this asset.
 
@@ -115,18 +117,45 @@ For **BUY** and **SELL**, fees in the Fees & Taxes field are always external - t
 :::
 
 
+## How to read investment statistics
+
+The **current value** is the market value of the units you still own. After a partial sale, enter the value of the remaining units. After a full sale, select **Use zero** and save the valuation. A sale alone does not change the recorded price of your holdings.
+
+The asset row shows the last month you confirmed a valuation. A warning means the number of units has changed since that valuation or a closed position still has a positive value. Check the value before relying on totals, charts or returns. For older entries, MyFin may only know the month of the valuation. Changes within that month may go undetected.
+
+### Returns
+
+| Measure | How to read it |
+| --- | --- |
+| Absolute return | Gain or loss in currency after accounting for purchases, sales, cash income and external costs. |
+| Percentage beside a return | Cumulative performance over the displayed period. MyFin estimates time-weighted return (TWR) by linking monthly Modified Dietz returns. It weights cash flows by the time invested. |
+| Simple ROI | Absolute return divided by the opening value plus money out during the period. For a new position, the opening value is zero. |
+| Personal return (XIRR) | Annualized money-weighted return based on the dates and amounts of your cash flows. |
+
+Open the details beside a return for simple ROI and the calculation methods. Annualized TWR and XIRR appear after a year of data when they can be calculated. A dash means a figure is unavailable. For example, a gift with no purchase cost has no initial capital to use as a percentage denominator.
+
+For a new or reopened position after an empty month, measurement starts at the first funded purchase. If you invest €1,000 on January 30 and the month-end value is €1,100, the first month's return is 10%. Another 10% in February brings the cumulative return to 21%. Large purchases or sales around a price change can make the monthly estimate less reliable. Check valuation warnings and the absolute gain in those cases.
+
+### Cost of holdings and net cash invested
+
+**Cost of holdings** uses the same first-in, first-out (FIFO) matching as the annual report. Sales consume the oldest units first. Remaining cost includes the allocated purchase fees. Units received as income have zero acquisition cost. Units removed as a standalone cost leave without a realized gain or loss. The per-unit figure divides remaining cost by remaining units.
+
+**Realized gain** is sale proceeds less matched acquisition costs and allocated fees. **Unrealized gain** is the current value less the cost of holdings. Cash income, separate costs and units removed without sale can make total return differ from the sum of those two figures. Incomplete lot histories can leave these figures unavailable.
+
+**Net cash invested** is money out less sales and net cash income. It can be negative once you have received more than you paid. On the evolution chart, subtract the net cash line from the current value line to get the cumulative gain or loss. The yearly fees column includes external fees on cash income, which are already deducted from net cash income.
+
+For example, buy 10 units for €1,000, sell five for €600 and value the rest at €600. Your remaining cost is €500 and your net cash invested is €400. The €200 return consists of €100 realized and €100 unrealized.
+
 ## ROI Calculation
 
-ROI is calculated per asset using **simple return on investment**. The question it answers: given everything you've put in and gotten back out, how much are you up or down right now?
-
-The calculation is built on three buckets:
+The following formulas show **simple ROI since inception**.
 
 ### Money Out
 
-Everything that left your pocket for this asset. This is your **total cost basis** - and the denominator for ROI %.
+The denominator for simple ROI since inception includes all purchases, even those you later sold.
 
 ```
-Money Out = BUY amounts + COST amounts + external Fees & Taxes
+Money Out = BUY amounts + cash COST amounts + external fees apart from fees on cash income
 ```
 
 :::note
@@ -146,7 +175,7 @@ Money In = SELL amounts
 Cash the asset generated that you received outside the asset - not reinvested.
 
 ```
-Income = INCOME amounts (only where amount > 0, i.e. cash received)
+Income = cash INCOME amounts − external fees on those payments
 ```
 
 Reinvested income (units > 0) is not counted here. Those units are already reflected in the current value you set - counting them again would be double-counting.

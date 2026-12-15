@@ -6,7 +6,7 @@ sidebar_position: 999
 
 ## Common
 
-<details>
+<details id="why-do-the-values-from-the-budget-details-differ-from-the-evolution-stats">
 <summary>Why do the values from the budget details differ from the evolution stats?</summary>
 
 The month's balance value is **calculated differently** in the evolution stats compared to the budget details.
@@ -59,6 +59,12 @@ similar transactions.
 ## Investments
 
 <details>
+<summary>Why does the percentage beside my return differ from simple ROI?</summary>
+
+The tables display cumulative time-weighted performance, estimated from monthly valuations and the timing of purchases and sales. Open the return details for simple ROI and, after a year, annualized rates. See [How to read investment statistics](./investments.md#how-to-read-investment-statistics).
+</details>
+
+<details>
 <summary>Why do I have to set the current value manually?</summary>
 
 The system is asset-agnostic - it doesn't know whether you're tracking a bank account, a stock, a cryptocurrency, or a
@@ -86,7 +92,7 @@ just smaller than the gross.
 <details>
 <summary>Why do internal and external fees give different ROI percentages for the same profit?</summary>
 
-ROI % = profit ÷ Money Out. External fees increase Money Out (you paid cash). Internal fees don't (units were taken, not
+Simple ROI since inception = profit ÷ Money Out × 100. External fees increase Money Out (you paid cash). Internal fees don't (units were taken, not
 cash). Same profit, smaller denominator → slightly higher percentage. Both are correct - they reflect a different cost
 basis.
 </details>
@@ -100,9 +106,7 @@ Yes. The Fees & Taxes field is optional on BUY, SELL, and INCOME. Leave it empty
 <details>
 <summary>What happens if I partially sell an asset?</summary>
 
-Nothing special. The SELL is recorded normally, Money In increases by the sale amount, and your remaining holdings are
-whatever units you still hold. Set the current value to reflect only those remaining units - the ROI calculation handles
-the rest.
+Enter the value of the units you still own. MyFin removes the oldest units first when calculating the remaining cost. Sale proceeds reduce your net cash invested. If you sell everything, confirm a zero value to remove the position from the allocation charts.
 </details>
 
 <details>
