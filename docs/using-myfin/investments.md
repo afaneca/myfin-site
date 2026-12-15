@@ -128,13 +128,57 @@ The asset row shows the last month you confirmed a valuation. A warning means th
 | Measure | How to read it |
 | --- | --- |
 | Absolute return | Gain or loss in currency after accounting for purchases, sales, cash income and external costs. |
-| Percentage beside a return | Cumulative performance over the displayed period. MyFin estimates time-weighted return (TWR) by linking monthly Modified Dietz returns. It weights cash flows by the time invested. |
+| Percentage beside a return | For a single asset, its personal return (see below). For your whole portfolio and for asset classes, the time-weighted return (TWR) over the displayed period. MyFin estimates TWR by linking monthly Modified Dietz returns, which weights cash flows by the time invested. |
 | Simple ROI | Absolute return divided by the opening value plus money out during the period. For a new position, the opening value is zero. |
 | Personal return (XIRR) | Annualized money-weighted return based on the dates and amounts of your cash flows. |
 
 Open the details beside a return for simple ROI and the calculation methods. Annualized TWR and XIRR appear after a year of data when they can be calculated. A dash means a figure is unavailable. For example, a gift with no purchase cost has no initial capital to use as a percentage denominator.
 
 For a new or reopened position after an empty month, measurement starts at the first funded purchase. If you invest €1,000 on January 30 and the month-end value is €1,100, the first month's return is 10%. Another 10% in February brings the cumulative return to 21%. Large purchases or sales around a price change can make the monthly estimate less reliable. Check valuation warnings and the absolute gain in those cases.
+
+### Which return should I look at? {#which-return}
+
+- **Personal return** answers "what did my money earn?". It weighs every euro by how long it was invested, so it isn't thrown off when you add or take out money. It's the main figure for each asset. For a year or more it's shown per year (for example +2.2%/yr). For shorter periods it's the return over that period.
+- **Time-weighted return (TWR)** answers "how did the investment itself perform?", whatever you did with your money. It's the main figure for your whole portfolio and asset classes, because it lets you compare them with each other or with a benchmark. For a single asset it's in the details, and it depends on the monthly values you enter.
+- **Simple ROI** divides the absolute return by the money you put in. It's easy to read, but buying and selling a lot makes it misleading.
+- **Absolute return** is the gain or loss in money. It's always reliable, so look at it whenever a percentage looks odd.
+
+### Return warnings {#return-warnings}
+
+MyFin only knows the value of an asset at the end of each month, from the valuations you enter. In some situations that isn't enough to estimate the time-weighted return well. MyFin then shows a warning in the return details. The warnings never change your data, and personal return and absolute return are not affected.
+
+#### Large purchase or sale early or late in a month {#warning-cash-flow-timing}
+
+**What it means:** a big amount went in or out of the asset close to the start or end of a month, so most of that month's return was earned on a different amount than the one MyFin measures against.
+
+**Example:** you hold €1,000. On the 2nd of the month the price is up 1% and you sell €960, leaving about €50. The month's real return is about 1%, but the monthly estimate shows more than 10%, because the remaining €50 is a much smaller base.
+
+**What to do:**
+
+- Look at the personal return and the absolute return for that period. They don't depend on monthly values.
+- Make sure the valuation at the end of that month matches what you really held.
+
+#### Income after a large withdrawal {#warning-income-after-withdrawal}
+
+**What it means:** income, such as interest or rewards, arrived in a month that started with a small balance, right after you withdrew most of the money the month before. The income was most likely earned on the money you withdrew, so that month's time-weighted return looks far bigger than it really was.
+
+**Example:** you have €5,000 in a savings account and withdraw €4,950 on October 29, leaving €50. October's interest of €10 is paid on November 1. November then shows €10 earned on €50, which is +20%, although the account earned about 0.2%.
+
+**What to do:**
+
+- If you only want the right picture, look at the personal return. It already gets this right.
+- If you also want the time-weighted return to be right, add the interest already earned but not yet paid, after tax, to the previous month's value in the asset's value history. In the example, set October's value to €60 instead of €50. Keep the interest transaction on the day you actually received it.
+- You only need to do this in months where you withdrew almost everything. In normal months the interest lands on a similar balance, and paying it a month later makes no real difference.
+
+#### No money paid in {#no-money-paid-in}
+
+**What it means:** the units of this asset were received for free, for example as a gift, a transfer recorded with a €0 purchase, or rewards. Without money paid in, there is nothing to compare the gain with, so MyFin can't calculate a personal return. The asset shows its time-weighted return instead, measured from its first valuation.
+
+**What to do:** if the percentage looks extreme, for example when rewards keep arriving while you sell, rely on the absolute return. If you did pay for the units, record the purchase with its real price.
+
+#### Selling everything {#full-sales}
+
+When you sell all units of an asset during a month, MyFin measures that month only up to the sale. If you buy again later in the same month, measurement starts again at that purchase. You don't need to do anything for this.
 
 ### Cost of holdings and net cash invested
 
