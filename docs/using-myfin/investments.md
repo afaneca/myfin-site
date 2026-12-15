@@ -178,7 +178,7 @@ MyFin only knows the value of an asset at the end of each month, from the valuat
 
 #### Selling everything {#full-sales}
 
-When you sell all units of an asset during a month, MyFin measures that month only up to the sale. If you buy again later in the same month, measurement starts again at that purchase. You don't need to do anything for this.
+When you sell all units of an asset during a month, MyFin measures that month only up to the sale. If you buy again later in the same month, measurement starts again at that purchase. A later month that starts with nothing held and has no purchase is left out of the time-weighted return, so interest or tax paid after the sale doesn't create a misleading percentage. That money still counts in the absolute and personal returns. You don't need to do anything for this.
 
 ### Cost of holdings and net cash invested
 
