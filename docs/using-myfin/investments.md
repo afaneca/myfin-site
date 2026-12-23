@@ -117,6 +117,41 @@ For **BUY** and **SELL**, fees in the Fees & Taxes field are always external - t
 :::
 
 
+## Valuation: manual or from transactions {#valuation}
+
+Each asset has a **Valuation** setting in its add and edit dialog.
+
+- **Manual** (the default): you enter each month's value yourself.
+- **From transactions**: MyFin works out each month's value from the asset's transactions. Use it for savings accounts and term deposits, whose value only changes through the money you put in, the interest they earn, the money you take out and their costs. It doesn't suit funds, stocks or crypto, whose price moves on its own.
+
+With **From transactions**, the value at the end of each month is the previous month's value, plus money in and interest, minus money out and costs:
+
+| Transaction | Effect on the value |
+|---|---|
+| BUY | Adds the amount |
+| SELL | Takes out the amount. Selling every unit brings the value to zero. |
+| INCOME with units | Adds the interest, less any tax deducted in units |
+| COST with units, or fees deducted in units | Takes them out |
+| INCOME with an amount, COST with an amount, external fees | No change: this money was paid to or from your bank account, not the asset |
+
+This matches how returns are calculated, so nothing is counted twice. Treat 1 unit as 1 unit of your currency. The setting is meant for accounts in your main currency.
+
+A value you enter yourself always wins. MyFin keeps it, and the following months carry on from it. Use this when the bank's balance differs from what your transactions add up to.
+
+When you add, edit or delete a transaction, MyFin recalculates the asset from that month to the current month. Until the next transaction, later months keep the latest value.
+
+### Update past months {#valuation-past-months}
+
+When you switch an asset with history to **From transactions**, MyFin shows the values it works out for every month since the first transaction, next to the values you have now. Each month is marked:
+
+- **Add**: the month has no value yet.
+- **Replace**: the month has a carried-over or calculated value, which is updated.
+- **Keep yours**: you entered the value yourself, so it stays. Turn on **Also replace the values you entered manually** to replace these too.
+
+Nothing changes until you select **Apply**. Select **Skip** to leave past months as they are. You can open this again later from the asset's value history.
+
+Switching back to **Manual** keeps every value. In the value history, a **Transactions** label marks calculated months and a **Manual** label marks values you entered.
+
 ## How to read investment statistics
 
 The **current value** is the market value of the units you still own. After a partial sale, enter the value of the remaining units. After a full sale, select **Use zero** and save the valuation. A sale alone does not change the recorded price of your holdings.
