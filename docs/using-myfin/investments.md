@@ -136,7 +136,7 @@ With **From transactions**, the value at the end of each month is the previous m
 
 This matches how returns are calculated, so nothing is counted twice. Treat 1 unit as 1 unit of your currency. The setting is meant for accounts in your main currency.
 
-A value you enter yourself always wins. MyFin keeps it, and the following months carry on from it. Use this when the bank's balance differs from what your transactions add up to.
+A value you enter yourself always wins. MyFin keeps it, and the following months carry on from it. Use this when the bank's balance differs from what your transactions add up to. These assets have no **Update value** button in the asset list: select the history button next to the value instead, then edit the month in the value history. To undo it, select **Use calculated value** (the calculator button) on that month, and MyFin goes back to the value from transactions and recalculates the months after it.
 
 When you add, edit or delete a transaction, MyFin recalculates the asset from that month to the current month. Until the next transaction, later months keep the latest value.
 
