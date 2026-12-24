@@ -32,6 +32,7 @@ SMTP_FROM="xyz@xyz.com"
 LOGGING="false" # THINK TWICE ABOUT ENABLING IN PROD
 BYPASS_SESSION_CHECK="false" # DO NOT ENABLE IN PROD
 ENABLE_USER_SIGNUP=true
+MARKET_DATA_ENABLED=true # optional; set to `false` to turn off market prices for investments (no requests to Yahoo Finance)
 PORT=3001 # optional; defines the port where the app will be running (defaults to `3001`)
 ````
 3. Install the required dependencies:

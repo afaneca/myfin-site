@@ -117,12 +117,13 @@ For **BUY** and **SELL**, fees in the Fees & Taxes field are always external - t
 :::
 
 
-## Valuation: manual or from transactions {#valuation}
+## Valuation: manual, from transactions or market price {#valuation}
 
 Each asset has a **Valuation** setting in its add and edit dialog.
 
 - **Manual** (the default): you enter each month's value yourself.
 - **From transactions**: MyFin works out each month's value from the asset's transactions. Use it for savings accounts and term deposits, whose value only changes through the money you put in, the interest they earn, the money you take out and their costs. It doesn't suit funds, stocks or crypto, whose price moves on its own.
+- **Market price**: MyFin values the asset from its daily price on Yahoo Finance, times the units you hold. Use it for ETFs, stocks, crypto, index funds and investment funds. See [Market price](#valuation-market-price).
 
 With **From transactions**, the value at the end of each month is the previous month's value, plus money in and interest, minus money out and costs:
 
@@ -151,6 +152,32 @@ When you switch an asset with history to **From transactions**, MyFin shows the 
 Nothing changes until you select **Apply**. Select **Skip** to leave past months as they are. You can open this again later from the asset's value history.
 
 Switching back to **Manual** keeps every value. In the value history, a **Transactions** label marks calculated months and a **Manual** label marks values you entered.
+
+### Market price {#valuation-market-price}
+
+Choose **Market price** and search for the listing in **Yahoo Finance symbol**, by ticker or by name. The same fund is often listed on several exchanges: pick the one you actually bought, for example `VWCE.DE` for Vanguard FTSE All-World on Xetra. MyFin shows the last price and what your units are worth today before you save.
+
+MyFin only uses prices in your main currency. A listing priced in another currency can't be selected. Look for the same fund or stock on an exchange that trades in your currency, or keep the asset on **Manual**.
+
+The value of each month is the units you held at the end of the month times the last closing price of that month. Every evening MyFin gets the latest prices, so the current month follows the market. When you add, edit or delete a transaction, MyFin recalculates the asset from that month, using the prices it already has. A transaction you add weeks later is counted from the day it happened.
+
+The asset list shows a chart icon next to the value. Hover it to see the symbol and when the price was last updated. These assets have no **Update value** button: select the history button next to the value instead.
+
+#### Fill past months {#market-price-past-months}
+
+After you link an asset, MyFin values the current month. To value earlier months too, open the asset's value history and select **Fill past months**. MyFin shows the month-end price and the market value for every month since the first transaction, next to the values you have now, marked **Add**, **Replace** or **Keep yours** as in [Update past months](#valuation-past-months). A month without a price on Yahoo Finance is marked **No price** and stays as it is. Nothing changes until you select **Apply**.
+
+#### Values you enter yourself {#market-price-typed}
+
+A value you enter yourself always wins, for example when your broker shows a different value. MyFin keeps it and shows the market value under it. To go back, select **Use market value** (the chart button) on that month.
+
+#### When something needs your attention {#market-price-warnings}
+
+- **No new price**: if MyFin can't get a price for 3 days, an orange icon replaces the chart icon. The asset keeps its last value, and MyFin tries again every evening.
+- **Symbol no longer found**: if Yahoo Finance stops listing the symbol, edit the asset and pick another listing.
+- **Stock split**: Yahoo Finance prices are adjusted after a split, but your units are not. When a split happens after you link the asset, MyFin shows a warning. Record the new units with a transaction, or select **Units are right** if they already match. Past months keep the price that was real at the time.
+
+Prices come from Yahoo Finance and can be late or wrong. They are meant for tracking, not for trading. A self-hosted server can turn market prices off with `MARKET_DATA_ENABLED=false` (see [API setup](../getting-started/manual-installation/api-setup.md)). Assets already linked then keep their last value.
 
 ## How to read investment statistics
 
