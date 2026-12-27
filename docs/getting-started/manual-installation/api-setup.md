@@ -3,12 +3,21 @@ sidebar_position: 1
 ---
 
 # Setting up the API
-## Initial Setup
-1. Upload the api source code into your server (using `git clone` is the recommended path)
 
-````sh
-git clone https://github.com/afaneca/myfin-api
-````
+:::caution[Use a release tag]
+
+A plain `git clone` or a `git pull` on `main` gets the latest development code, which may be unstable. For a stable installation, choose a tag from the [API releases](https://github.com/afaneca/myfin-api/releases/latest). If you also use the web app, check its [release notes](https://github.com/afaneca/myfin/releases/latest) for the minimum API version.
+
+:::
+
+## Initial Setup
+
+1. Clone the API on your server. Replace `5.9.0` with your chosen release tag.
+
+```sh
+git clone --branch 5.9.0 https://github.com/afaneca/myfin-api.git
+cd myfin-api
+```
 
 2. Create an `.env` file in the root directory with the following structure (you can use `.env.example` as a starting point):
 ````sh
@@ -59,10 +68,14 @@ You need to make sure the api endpoint is **publicly accessible** over the inter
 Now, you're ready to setup and connect your api instance to the frontend of your choosing (you can find the android app [here](https://github.com/afaneca/myfin-android) and the web app [here](https://github.com/afaneca/myfin))!
 
 ## Updating
-1. Replace the old version of the project files withe the updates ones:
-````sh
-git pull
-````
+
+1. In the `myfin-api` directory, fetch the tags and switch to the [release](https://github.com/afaneca/myfin-api/releases/latest) you want. Replace `5.9.0` with the new tag. Git calls this a *detached HEAD* because you're on a specific version.
+
+```sh
+git fetch --tags
+git switch --detach refs/tags/5.9.0
+```
+
 2. Update the dependencies
 ````sh
 npm ci
